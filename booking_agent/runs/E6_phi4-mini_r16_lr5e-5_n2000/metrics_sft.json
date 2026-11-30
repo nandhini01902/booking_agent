@@ -1,0 +1,45 @@
+{
+  "validation": {
+    "eval_loss": 0.3169630169868469,
+    "eval_runtime": 33.1834,
+    "eval_samples_per_second": 6.027,
+    "eval_steps_per_second": 3.014,
+    "epoch": 1.0
+  },
+  "test": {
+    "conversations": 200,
+    "red_flag_recall": 35.48,
+    "over_triage_rate": 1.78,
+    "specialty_routing_acc": 100.0,
+    "urgency_acc": 98.6,
+    "tool_name_acc": 93.5,
+    "tool_call_exact": 68.11,
+    "invalid_json_rate": 0.0,
+    "unexpected_tool_call_rate": 1.49,
+    "hallucinated_slot_rate": 0.72,
+    "conversation_success": 43.0,
+    "raw": {
+      "red_total": 31,
+      "red_ok": 11,
+      "nonem_total": 169,
+      "overtriage": 3,
+      "spec_total": 143,
+      "spec_ok": 143,
+      "urg_total": 143,
+      "urg_ok": 141,
+      "tool_total": 323,
+      "name_ok": 302,
+      "exact_ok": 220,
+      "pred_calls": 302,
+      "invalid": 0,
+      "text_turns": 805,
+      "unexpected": 12,
+      "offer_total": 143,
+      "offer_halluc": 2,
+      "id_total": 133,
+      "id_halluc": 0
+    },
+    "eval_minutes": 10.7
+  },
+  "train_minutes": 19.5
+}

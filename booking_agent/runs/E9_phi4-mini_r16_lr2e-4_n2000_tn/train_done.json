@@ -1,0 +1,1 @@
+{"train_min": 19.7, "val": {"eval_loss": 0.09529300034046173, "eval_runtime": 33.5651, "eval_samples_per_second": 5.959, "eval_steps_per_second": 2.979, "epoch": 1.0}}

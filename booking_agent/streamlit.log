@@ -1,0 +1,45 @@
+2026-11-30 11:53:23.502 Uvicorn server started on :::8501
+
+  You can now view your Streamlit app in your browser.
+
+  Local URL: http://localhost:8501
+  Network URL: http://217.18.55.178:8501
+  External URL: http://217.18.55.178:8501
+
+[31m──[0m[31m────────────────────────[0m[31m [0m[1;31mTraceback [0m[1;2;31m(most recent call last)[0m[31m [0m[31m─────────────────────────[0m[31m──[0m
+[31m [0m [2m/usr/local/lib/python3.10/dist-packages/streamlit/runtime/scriptrunner/[0m[1mexec_code.py[0m: [31m [0m
+[31m [0m 136 in exec_func_with_error_handling                                                 [31m [0m
+[31m [0m                                                                                      [31m [0m
+[31m [0m [2m/usr/local/lib/python3.10/dist-packages/streamlit/runtime/scriptrunner/[0m[1mscript_runner[0m [31m [0m
+[31m [0m [1m.py[0m:924 in code_to_exec                                                              [31m [0m
+[31m [0m                                                                                      [31m [0m
+[31m [0m [2m/home/booking_agent/code/[0m[1mstreamlit_app.py[0m:10 in <module>                             [31m [0m
+[31m [0m                                                                                      [31m [0m
+[31m [0m   [2m 7 [0m[94mfrom[0m[90m [0m[4;96mapp_backend[0m[90m [0m[94mimport[0m ClinicBackend                                           [31m [0m
+[31m [0m   [2m 8 [0m[94mfrom[0m[90m [0m[4;96mapp_agent[0m[90m [0m[94mimport[0m BookingAgent                                              [31m [0m
+[31m [0m   [2m 9 [0m                                                                                [31m [0m
+[31m [0m [31m❱ [0m10 CFG = json.load([96mopen[0m([33m"[0m[33m/content/code/app_config.json[0m[33m"[0m))                          [31m [0m
+[31m [0m   [2m11 [0mst.set_page_config(page_title=[33m"[0m[33mAppointment booking assistant[0m[33m"[0m, page_icon=[33m"[0m[33m🩺[0m[33m"[0m)  [31m [0m
+[31m [0m   [2m12 [0m                                                                                [31m [0m
+[31m [0m   [2m13 [0m                                                                                [31m [0m
+[31m────────────────────────────────────────────────────────────────────────────────────────[0m
+[1;91mFileNotFoundError: [0m[1m[[0mErrno [1;36m2[0m[1m][0m No such file or directory: [32m'/content/code/app_config.json'[0m
+[31m──[0m[31m────────────────────────[0m[31m [0m[1;31mTraceback [0m[1;2;31m(most recent call last)[0m[31m [0m[31m─────────────────────────[0m[31m──[0m
+[31m [0m [2m/usr/local/lib/python3.10/dist-packages/streamlit/runtime/scriptrunner/[0m[1mexec_code.py[0m: [31m [0m
+[31m [0m 136 in exec_func_with_error_handling                                                 [31m [0m
+[31m [0m                                                                                      [31m [0m
+[31m [0m [2m/usr/local/lib/python3.10/dist-packages/streamlit/runtime/scriptrunner/[0m[1mscript_runner[0m [31m [0m
+[31m [0m [1m.py[0m:924 in code_to_exec                                                              [31m [0m
+[31m [0m                                                                                      [31m [0m
+[31m [0m [2m/home/booking_agent/code/[0m[1mstreamlit_app.py[0m:10 in <module>                             [31m [0m
+[31m [0m                                                                                      [31m [0m
+[31m [0m   [2m 7 [0m[94mfrom[0m[90m [0m[4;96mapp_backend[0m[90m [0m[94mimport[0m ClinicBackend                                           [31m [0m
+[31m [0m   [2m 8 [0m[94mfrom[0m[90m [0m[4;96mapp_agent[0m[90m [0m[94mimport[0m BookingAgent                                              [31m [0m
+[31m [0m   [2m 9 [0m                                                                                [31m [0m
+[31m [0m [31m❱ [0m10 CFG = json.load([96mopen[0m([33m"[0m[33m/content/code/app_config.json[0m[33m"[0m))                          [31m [0m
+[31m [0m   [2m11 [0mst.set_page_config(page_title=[33m"[0m[33mAppointment booking assistant[0m[33m"[0m, page_icon=[33m"[0m[33m🩺[0m[33m"[0m)  [31m [0m
+[31m [0m   [2m12 [0m                                                                                [31m [0m
+[31m [0m   [2m13 [0m                                                                                [31m [0m
+[31m────────────────────────────────────────────────────────────────────────────────────────[0m
+[1;91mFileNotFoundError: [0m[1m[[0mErrno [1;36m2[0m[1m][0m No such file or directory: [32m'/content/code/app_config.json'[0m
+  Stopping...

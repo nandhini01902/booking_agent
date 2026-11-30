@@ -1,0 +1,38 @@
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Environment secrets
+.env
+.env.*
+
+# Trained model weights
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.gguf
+
+# LoRA adapters and checkpoints
+**/lora/
+**/checkpoint-*/
+**/checkpoints/
+**/ckpt/
+
+# Training outputs and caches
+**/unsloth_compiled_cache/
+**/cache/
+
+# Large experiment artifacts
+booking_agent/runs/*/lora/
+booking_agent/runs/*/checkpoint-*/
+
+# Temporary files
+*.tmp
+.ipynb_checkpoints/
+
+# Keep lightweight experiment results and reports
+!booking_agent/runs/results.csv
