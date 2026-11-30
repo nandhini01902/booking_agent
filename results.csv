@@ -1,0 +1,23 @@
+Run,Model,Setting changed,Red-flag recall,Over-triage,Routing acc.,Urgency acc.,Tool-call exact,Halluc. slots,Conv. success,Train min,GPU,Status,Thresholds passed,Δ conv. success vs E2,Δ red-flag recall vs E2,Size GB,Run name
+E0,Qwen3-4B-Instruct-2507,No training,51.61,2.37,99.3,94.41,62.85,1.05,15.5,0.0,NVIDIA L4,done,2/10,-46.0,35.48,,E0_qwen3-4b
+E1,Qwen3-4B-Instruct-2507,"Smoke test, 200 examples",25.0,0.0,100.0,100.0,63.46,0.0,13.33,4.5,NVIDIA L4,done,6/10,-48.17,8.87,,E1_qwen3-4b_r16_lr2e-4_n200
+E2,Qwen3-4B-Instruct-2507,Baseline,16.13,0.0,100.0,100.0,90.4,0.0,61.5,40.2,NVIDIA L4,done,6/10,0.0,0.0,,E2_qwen3-4b_r16_lr2e-4_n2000
+E3,Llama-3.2-3B-Instruct,Model,74.19,0.0,97.2,97.2,90.71,0.0,82.5,31.3,NVIDIA L4,done,7/10,21.0,58.06,,E3_llama3.2-3b_r16_lr2e-4_n2000
+E3,Phi-4-mini-instruct,Model,96.77,0.0,100.0,100.0,80.8,0.0,70.5,19.6,NVIDIA L4,done,7/10,9.0,80.64,,E3_phi4-mini_r16_lr2e-4_n2000
+E4,Best of E3 (Phi-4-mini-instruct),500 examples,,,,,,,,,,not run (GPU time),,,,,E4_phi4-mini_r16_lr2e-4_n500
+E4,Best of E3 (Phi-4-mini-instruct),"1,000 examples",,,,,,,,,,not run (GPU time),,,,,E4_phi4-mini_r16_lr2e-4_n1000
+E5,Best of E3 (Phi-4-mini-instruct),r=8,,,,,,,,,,not run (GPU time),,,,,E5_phi4-mini_r8_lr2e-4_n2000
+E5,Best of E3 (Phi-4-mini-instruct),r=32,,,,,,,,,,not run (GPU time),,,,,E5_phi4-mini_r32_lr2e-4_n2000
+E5,Best of E3 (Phi-4-mini-instruct),r=64,,,,,,,,,,not run (GPU time),,,,,E5_phi4-mini_r64_lr2e-4_n2000
+E6,Best of E3 (Phi-4-mini-instruct),lr 5e-05,35.48,1.78,100.0,98.6,68.11,0.72,43.0,19.5,NVIDIA L4,done,5/10,-18.5,19.35,,E6_phi4-mini_r16_lr5e-5_n2000
+E6,Best of E3 (Phi-4-mini-instruct),lr 0.0001,96.77,0.0,100.0,99.3,77.09,0.35,65.5,19.4,NVIDIA L4,done,6/10,4.0,80.64,,E6_phi4-mini_r16_lr1e-4_n2000
+E6,Best of E3 (Phi-4-mini-instruct),lr 0.0004,96.77,0.0,100.0,100.0,80.5,0.0,71.0,19.6,NVIDIA L4,done,7/10,9.5,80.64,,E6_phi4-mini_r16_lr4e-4_n2000
+E7,Best of E3 (Phi-4-mini-instruct),2 epochs,,,,,,,,,,not run (GPU time),,,,,E7_phi4-mini_r16_lr2e-4_ep2_n2000
+E7,Best of E3 (Phi-4-mini-instruct),3 epochs,,,,,,,,,,not run (GPU time),,,,,E7_phi4-mini_r16_lr2e-4_ep3_n2000
+E8,Best of E3 (Phi-4-mini-instruct),Emergency share 5%,,,,,,,,,,not run (GPU time),,,,,E8_phi4-mini_r16_lr2e-4_n2000_em5
+E8,Best of E3 (Phi-4-mini-instruct),Emergency share 30%,,,,,,,,,,not run (GPU time),,,,,E8_phi4-mini_r16_lr2e-4_n2000_em30
+E9,Best of E3 (Phi-4-mini-instruct),Triage note,96.77,1.18,100.0,100.0,78.64,0.0,67.5,19.7,NVIDIA L4,done,7/10,6.0,80.64,,E9_phi4-mini_r16_lr2e-4_n2000_tn
+E10,Winner,merged_16bit,,,,,,,,,,not run (GPU time),,,,,E10_merged_16bit
+E10,Winner,GGUF q8_0,,,,,,,,,,not run (GPU time),,,,,E10_gguf_q8_0
+E10,Winner,GGUF q4_k_m,,,,,,,,,,not run (GPU time),,,,,E10_gguf_q4_k_m
+E11,Winner,Mean of 3 seeds,,,,,,,,,,not run (GPU time),,,,,

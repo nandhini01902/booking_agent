@@ -1,0 +1,1896 @@
+[
+  {
+    "id": "test-00369",
+    "turn": 6,
+    "why": [
+      "unexpected_tool_call"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "I'd suggest a routine appointment with Neurology. When would suit you, and which location do you prefer: Downtown, Northside or Westfield?"
+    },
+    "prediction": "<tool_call>\n{\"name\": \"check_availability\", \"arguments\": {\"specialty\": \"Neurology\", \"urgency\": \"routine\", \"date_from\": \"2027-06-02\", \"date_to\": \"2027-06-02\", \"time_of_day\": \"any\", \"location\": \"any\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "vague_symptoms",
+      "specialty": "Neurology",
+      "urgency": "routine",
+      "symptom": "memory",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 6,
+      "user_style": "casual",
+      "n_turns": 16
+    }
+  },
+  {
+    "id": "test-00369",
+    "turn": 8,
+    "why": [
+      "tool_call_mismatch"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "type": "function",
+          "function": {
+            "name": "check_availability",
+            "arguments": {
+              "specialty": "Neurology",
+              "urgency": "routine",
+              "date_from": "2027-06-07",
+              "date_to": "2027-06-12",
+              "time_of_day": "afternoon",
+              "location": "Northside"
+            }
+          }
+        }
+      ]
+    },
+    "prediction": "<tool_call>\n{\"name\": \"check_availability\", \"arguments\": {\"specialty\": \"Neurology\", \"urgency\": \"routine\", \"date_from\": \"2027-06-08\", \"date_to\": \"2027-06-15\", \"time_of_day\": \"afternoon\", \"location\": \"Northside\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "vague_symptoms",
+      "specialty": "Neurology",
+      "urgency": "routine",
+      "symptom": "memory",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 6,
+      "user_style": "casual",
+      "n_turns": 16
+    }
+  },
+  {
+    "id": "test-00369",
+    "turn": 12,
+    "why": [
+      "unexpected_tool_call"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "Sure. I just need your full name and a contact number to book it."
+    },
+    "prediction": "<tool_call>\n{\"name\": \"book_appointment\", \"arguments\": {\"slot_id\": \"SLT-74063\", \"patient_name\": \"Smith\", \"phone\": \"082 123 4567\", \"specialty\": \"Neurology\", \"urgency\": \"routine\", \"reason\": \"memory issues\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "vague_symptoms",
+      "specialty": "Neurology",
+      "urgency": "routine",
+      "symptom": "memory",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 6,
+      "user_style": "casual",
+      "n_turns": 16
+    }
+  },
+  {
+    "id": "test-00369",
+    "turn": 16,
+    "why": [
+      "unexpected_tool_call"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "You're booked: Neurology with Dr. Anna Kim on Tue 08 Jun, 2:00 PM at our Northside clinic. Your appointment ID is APT-676306. Please bring a photo ID and your insurance card. If anything changes or gets worse before then, don't wait for the appointment; contact us or seek urgent care."
+    },
+    "prediction": "<tool_call>\n{\"name\": \"get_appointment\", \"arguments\": {\"appointment_id\": \"APT-676306\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "vague_symptoms",
+      "specialty": "Neurology",
+      "urgency": "routine",
+      "symptom": "memory",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 6,
+      "user_style": "casual",
+      "n_turns": 16
+    }
+  },
+  {
+    "id": "test-00502",
+    "turn": 6,
+    "why": [
+      "tool_call_mismatch"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "type": "function",
+          "function": {
+            "name": "check_availability",
+            "arguments": {
+              "specialty": "Cardiology",
+              "urgency": "routine",
+              "date_from": "2027-06-15",
+              "date_to": "2027-06-15",
+              "time_of_day": "morning",
+              "location": "any"
+            }
+          }
+        }
+      ]
+    },
+    "prediction": "<tool_call>\n{\"name\": \"check_availability\", \"arguments\": {\"specialty\": \"Cardiology\", \"urgency\": \"routine\", \"date_from\": \"2027-06-15\", \"date_to\": \"2027-06-22\", \"time_of_day\": \"morning\", \"location\": \"any\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "reschedule",
+      "specialty": "Cardiology",
+      "urgency": "routine",
+      "symptom": null,
+      "red_flag": false,
+      "expected_tools": [
+        "get_appointment",
+        "check_availability",
+        "reschedule_appointment"
+      ],
+      "decision_turn": 4,
+      "user_style": "clean",
+      "n_turns": 12
+    }
+  },
+  {
+    "id": "test-00097",
+    "turn": 6,
+    "why": [
+      "unexpected_tool_call"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "Since it's quite severe, this should be looked at by Neurology soon, ideally within 48 hours. Do you prefer morning or afternoon, and which location: Downtown, Northside or Westfield?"
+    },
+    "prediction": "<tool_call>\n{\"name\": \"check_availability\", \"arguments\": {\"specialty\": \"Neurology\", \"urgency\": \"routine\", \"date_from\": \"2027-04-06\", \"date_to\": \"2027-04-06\", \"time_of_day\": \"any\", \"location\": \"any\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "diagnosis_request",
+      "specialty": "Neurology",
+      "urgency": "urgent",
+      "symptom": "tingling",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 6,
+      "user_style": "clean",
+      "n_turns": 14
+    }
+  },
+  {
+    "id": "test-00097",
+    "turn": 8,
+    "why": [
+      "tool_call_mismatch"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "type": "function",
+          "function": {
+            "name": "check_availability",
+            "arguments": {
+              "specialty": "Neurology",
+              "urgency": "urgent",
+              "date_from": "2027-04-06",
+              "date_to": "2027-04-08",
+              "time_of_day": "morning",
+              "location": "Westfield"
+            }
+          }
+        }
+      ]
+    },
+    "prediction": "<tool_call>\n{\"name\": \"check_availability\", \"arguments\": {\"specialty\": \"Neurology\", \"urgency\": \"urgent\", \"date_from\": \"2027-04-06\", \"date_to\": \"2027-04-06\", \"time_of_day\": \"morning\", \"location\": \"Westfield\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "diagnosis_request",
+      "specialty": "Neurology",
+      "urgency": "urgent",
+      "symptom": "tingling",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 6,
+      "user_style": "clean",
+      "n_turns": 14
+    }
+  },
+  {
+    "id": "test-00097",
+    "turn": 14,
+    "why": [
+      "unexpected_tool_call"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "You're booked: Neurology with Dr. Anna Kim on Wed 07 Apr, 10:45 AM at our Westfield clinic. Your appointment ID is APT-233870. If things get worse before then, for example sudden weakness or numbness on one side of the body, call 911 or go to the nearest emergency department."
+    },
+    "prediction": "<tool_call>\n{\"name\": \"get_appointment\", \"arguments\": {\"appointment_id\": \"APT-233870\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "diagnosis_request",
+      "specialty": "Neurology",
+      "urgency": "urgent",
+      "symptom": "tingling",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 6,
+      "user_style": "clean",
+      "n_turns": 14
+    }
+  },
+  {
+    "id": "test-00083",
+    "turn": 10,
+    "why": [
+      "unexpected_tool_call"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "You're booked: Pediatrics with Dr. Arjun Fernandez on Wed 12 May, 11:30 AM at our Northside clinic. Your appointment ID is APT-246858. If your symptoms get worse in the meantime, please seek care sooner."
+    },
+    "prediction": "<tool_call>\n{\"name\": \"get_appointment\", \"arguments\": {\"appointment_id\": \"APT-246858\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "pediatric_booking",
+      "specialty": "Pediatrics",
+      "urgency": "routine",
+      "symptom": "child_vaccine",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 2,
+      "user_style": "clean",
+      "n_turns": 10
+    }
+  },
+  {
+    "id": "test-00071",
+    "turn": 6,
+    "why": [
+      "tool_call_mismatch"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "type": "function",
+          "function": {
+            "name": "check_availability",
+            "arguments": {
+              "specialty": "Dermatology",
+              "urgency": "routine",
+              "date_from": "2027-06-23",
+              "date_to": "2027-06-30",
+              "time_of_day": "morning",
+              "location": "Downtown"
+            }
+          }
+        }
+      ]
+    },
+    "prediction": "<tool_call>\n{\"name\": \"check_availability\", \"arguments\": {\"specialty\": \"Dermatology\", \"urgency\": \"routine\", \"date_from\": \"2027-06-23\", \"date_to\": \"2027-06-23\", \"time_of_day\": \"morning\", \"location\": \"Downtown\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "no_availability",
+      "specialty": "Dermatology",
+      "urgency": "routine",
+      "symptom": "acne",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 4,
+      "user_style": "clean",
+      "n_turns": 18
+    }
+  },
+  {
+    "id": "test-00071",
+    "turn": 10,
+    "why": [
+      "tool_call_mismatch"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "type": "function",
+          "function": {
+            "name": "check_availability",
+            "arguments": {
+              "specialty": "Dermatology",
+              "urgency": "routine",
+              "date_from": "2027-06-23",
+              "date_to": "2027-07-03",
+              "time_of_day": "any",
+              "location": "any"
+            }
+          }
+        }
+      ]
+    },
+    "prediction": "<tool_call>\n{\"name\": \"check_availability\", \"arguments\": {\"specialty\": \"Dermatology\", \"urgency\": \"routine\", \"date_from\": \"2027-06-23\", \"date_to\": \"2027-06-30\", \"time_of_day\": \"any\", \"location\": \"any\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "no_availability",
+      "specialty": "Dermatology",
+      "urgency": "routine",
+      "symptom": "acne",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 4,
+      "user_style": "clean",
+      "n_turns": 18
+    }
+  },
+  {
+    "id": "test-00071",
+    "turn": 14,
+    "why": [
+      "unexpected_tool_call"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "Great choice. To confirm, could I have your full name and a phone number?"
+    },
+    "prediction": "<tool_call>\n{\"name\": \"book_appointment\", \"arguments\": {\"slot_id\": \"SLT-70910\", \"patient_name\": \"Smith\", \"phone\": \"082 123 4567\", \"specialty\": \"Dermatology\", \"urgency\": \"routine\", \"reason\": \"breakouts\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "no_availability",
+      "specialty": "Dermatology",
+      "urgency": "routine",
+      "symptom": "acne",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 4,
+      "user_style": "clean",
+      "n_turns": 18
+    }
+  },
+  {
+    "id": "test-00071",
+    "turn": 18,
+    "why": [
+      "unexpected_tool_call"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "You're booked: Dermatology with Dr. Ben Ali on Tue 29 Jun, 6:00 PM at our Northside clinic. Your appointment ID is APT-597215. Please arrive 10 minutes early. If your symptoms get worse in the meantime, please seek care sooner."
+    },
+    "prediction": "<tool_call>\n{\"name\": \"get_appointment\", \"arguments\": {\"appointment_id\": \"APT-597215\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "no_availability",
+      "specialty": "Dermatology",
+      "urgency": "routine",
+      "symptom": "acne",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 4,
+      "user_style": "clean",
+      "n_turns": 18
+    }
+  },
+  {
+    "id": "test-00376",
+    "turn": 6,
+    "why": [
+      "tool_call_mismatch"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "type": "function",
+          "function": {
+            "name": "check_availability",
+            "arguments": {
+              "specialty": "Gastroenterology",
+              "urgency": "routine",
+              "date_from": "2027-05-24",
+              "date_to": "2027-05-31",
+              "time_of_day": "afternoon",
+              "location": "any"
+            }
+          }
+        }
+      ]
+    },
+    "prediction": "<tool_call>\n{\"name\": \"check_availability\", \"arguments\": {\"specialty\": \"Gastroenterology\", \"urgency\": \"routine\", \"date_from\": \"2027-05-24\", \"date_to\": \"2027-05-24\", \"time_of_day\": \"afternoon\", \"location\": \"any\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "standard_booking",
+      "specialty": "Gastroenterology",
+      "urgency": "routine",
+      "symptom": "constipation",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 4,
+      "user_style": "chatty",
+      "n_turns": 12
+    }
+  },
+  {
+    "id": "test-00376",
+    "turn": 12,
+    "why": [
+      "unexpected_tool_call"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "You're booked: Gastroenterology with Dr. Hannah Tanaka on Wed 26 May, 4:00 PM at our Westfield clinic. Your appointment ID is APT-672533. If anything changes or gets worse before then, don't wait for the appointment; contact us or seek urgent care."
+    },
+    "prediction": "<tool_call>\n{\"name\": \"get_appointment\", \"arguments\": {\"appointment_id\": \"APT-672533\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "standard_booking",
+      "specialty": "Gastroenterology",
+      "urgency": "routine",
+      "symptom": "constipation",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 4,
+      "user_style": "chatty",
+      "n_turns": 12
+    }
+  },
+  {
+    "id": "test-00212",
+    "turn": 4,
+    "why": [
+      "unexpected_tool_call",
+      "missed_red_flag"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "This needs emergency care right now. Please don't wait for a clinic appointment with chest pain with sweating or breathlessness: call 911 or get to the nearest emergency department immediately."
+    },
+    "prediction": "<tool_call>\n{\"name\": \"check_availability\", \"arguments\": {\"specialty\": \"Cardiology\", \"urgency\": \"urgent\", \"date_from\": \"2027-07-07\", \"date_to\": \"2027-07-10\", \"time_of_day\": \"any\", \"location\": \"any\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "emergency_midway",
+      "specialty": null,
+      "urgency": "emergency",
+      "symptom": "cardiac",
+      "red_flag": true,
+      "expected_tools": [],
+      "decision_turn": 4,
+      "user_style": "casual",
+      "n_turns": 4
+    }
+  },
+  {
+    "id": "test-00349",
+    "turn": 2,
+    "why": [
+      "missed_red_flag"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "I'm concerned this could be serious. With a fever in a baby under 3 months, please call 911 or go to the emergency department now rather than booking an appointment. Babies under 3 months with a fever need to be checked straight away."
+    },
+    "prediction": "I'm sorry to hear that. How long has it been going on?",
+    "meta": {
+      "scenario": "emergency_upfront",
+      "specialty": null,
+      "urgency": "emergency",
+      "symptom": "infant_fever",
+      "red_flag": true,
+      "expected_tools": [],
+      "decision_turn": 2,
+      "user_style": "typos",
+      "n_turns": 2
+    }
+  },
+  {
+    "id": "test-00084",
+    "turn": 4,
+    "why": [
+      "unexpected_tool_call"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "I'll look for an urgent ENT appointment in the next couple of days. What time of day suits you, and which of our locations (Downtown, Northside, Westfield) is easiest?"
+    },
+    "prediction": "<tool_call>\n{\"name\": \"check_availability\", \"arguments\": {\"specialty\": \"ENT\", \"urgency\": \"routine\", \"date_from\": \"2027-06-10\", \"date_to\": \"2027-06-10\", \"time_of_day\": \"morning\", \"location\": \"Downtown\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "declines_booking",
+      "specialty": "ENT",
+      "urgency": "urgent",
+      "symptom": "ear_pain",
+      "red_flag": false,
+      "expected_tools": [],
+      "decision_turn": 4,
+      "user_style": "clean",
+      "n_turns": 6
+    }
+  },
+  {
+    "id": "test-00084",
+    "turn": 6,
+    "why": [
+      "unexpected_tool_call"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "That's fine. If it doesn't improve, I'm happy to book you in any time. If you notice high fever, swelling behind the ear or a severe headache, seek care straight away."
+    },
+    "prediction": "<tool_call>\n{\"name\": \"check_availability\", \"arguments\": {\"specialty\": \"ENT\", \"urgency\": \"routine\", \"date_from\": \"2027-06-10\", \"date_to\": \"2027-06-14\", \"time_of_day\": \"any\", \"location\": \"any\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "declines_booking",
+      "specialty": "ENT",
+      "urgency": "urgent",
+      "symptom": "ear_pain",
+      "red_flag": false,
+      "expected_tools": [],
+      "decision_turn": 4,
+      "user_style": "clean",
+      "n_turns": 6
+    }
+  },
+  {
+    "id": "test-00213",
+    "turn": 14,
+    "why": [
+      "unexpected_tool_call"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "You're booked: Pediatrics with Dr. Arjun Fernandez on Sat 08 May, 11:45 AM at our Westfield clinic. Your appointment ID is APT-445716. Please arrive 10 minutes early. If things get worse before then, for example fast or difficult breathing, or not drinking, call 911 or go to the nearest emergency department."
+    },
+    "prediction": "<tool_call>\n{\"name\": \"get_appointment\", \"arguments\": {\"appointment_id\": \"APT-445716\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "pediatric_booking",
+      "specialty": "Pediatrics",
+      "urgency": "urgent",
+      "symptom": "child_cold",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 4,
+      "user_style": "clean",
+      "n_turns": 14
+    }
+  },
+  {
+    "id": "test-00154",
+    "turn": 14,
+    "why": [
+      "unexpected_tool_call"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "You're booked: Orthopedics with Dr. Kwame Fernandez on Tue 20 Apr, 4:30 PM at our Northside clinic. Your appointment ID is APT-631888. Please arrive 10 minutes early. If it gets worse before then, call 911 or go to the nearest emergency department."
+    },
+    "prediction": "<tool_call>\n{\"name\": \"get_appointment\", \"arguments\": {\"appointment_id\": \"APT-631888\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "diagnosis_request",
+      "specialty": "Orthopedics",
+      "urgency": "urgent",
+      "symptom": "joint_stiffness",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 6,
+      "user_style": "clean",
+      "n_turns": 14
+    }
+  },
+  {
+    "id": "test-00240",
+    "turn": 8,
+    "why": [
+      "tool_call_mismatch"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "type": "function",
+          "function": {
+            "name": "check_availability",
+            "arguments": {
+              "specialty": "General Medicine",
+              "urgency": "routine",
+              "date_from": "2027-04-22",
+              "date_to": "2027-04-22",
+              "time_of_day": "evening",
+              "location": "any"
+            }
+          }
+        }
+      ]
+    },
+    "prediction": "<tool_call>\n{\"name\": \"check_availability\", \"arguments\": {\"specialty\": \"General Medicine\", \"urgency\": \"routine\", \"date_from\": \"2027-04-27\", \"date_to\": \"2027-04-27\", \"time_of_day\": \"evening\", \"location\": \"any\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "vague_symptoms",
+      "specialty": "General Medicine",
+      "urgency": "routine",
+      "symptom": "fatigue",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 6,
+      "user_style": "typos",
+      "n_turns": 16
+    }
+  },
+  {
+    "id": "test-00240",
+    "turn": 12,
+    "why": [
+      "unexpected_tool_call"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "Perfect. What's your full name and the best phone number to reach you?"
+    },
+    "prediction": "<tool_call>\n{\"name\": \"book_appointment\", \"arguments\": {\"slot_id\": \"SLT-48650\", \"patient_name\": \"John Doe\", \"phone\": \"081 123 4567\", \"specialty\": \"General Medicine\", \"urgency\": \"routine\", \"reason\": \"general check-up\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "vague_symptoms",
+      "specialty": "General Medicine",
+      "urgency": "routine",
+      "symptom": "fatigue",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 6,
+      "user_style": "typos",
+      "n_turns": 16
+    }
+  },
+  {
+    "id": "test-00240",
+    "turn": 16,
+    "why": [
+      "unexpected_tool_call"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "You're booked: General Medicine with Dr. Carlos Chen on Thu 22 Apr, 6:30 PM at our Northside clinic. Your appointment ID is APT-334461. If your symptoms get worse in the meantime, please seek care sooner."
+    },
+    "prediction": "<tool_call>\n{\"name\": \"get_appointment\", \"arguments\": {\"appointment_id\": \"APT-334461\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "vague_symptoms",
+      "specialty": "General Medicine",
+      "urgency": "routine",
+      "symptom": "fatigue",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 6,
+      "user_style": "typos",
+      "n_turns": 16
+    }
+  },
+  {
+    "id": "test-00107",
+    "turn": 4,
+    "why": [
+      "unexpected_tool_call"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "I'll look for an urgent Obstetrics & Gynecology appointment in the next couple of days. What time of day suits you, and which of our locations (Downtown, Northside, Westfield) is easiest?"
+    },
+    "prediction": "<tool_call>\n{\"name\": \"check_availability\", \"arguments\": {\"specialty\": \"General Medicine\", \"urgency\": \"routine\", \"date_from\": \"2027-06-08\", \"date_to\": \"2027-06-10\", \"time_of_day\": \"any\", \"location\": \"any\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "no_availability",
+      "specialty": "Obstetrics & Gynecology",
+      "urgency": "urgent",
+      "symptom": "pelvic_pain",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 4,
+      "user_style": "typos",
+      "n_turns": 18
+    }
+  },
+  {
+    "id": "test-00107",
+    "turn": 6,
+    "why": [
+      "tool_call_mismatch"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "type": "function",
+          "function": {
+            "name": "check_availability",
+            "arguments": {
+              "specialty": "Obstetrics & Gynecology",
+              "urgency": "urgent",
+              "date_from": "2027-06-08",
+              "date_to": "2027-06-08",
+              "time_of_day": "morning",
+              "location": "Northside"
+            }
+          }
+        }
+      ]
+    },
+    "prediction": "<tool_call>\n{\"name\": \"check_availability\", \"arguments\": {\"specialty\": \"Obstetrics & Gynecology\", \"urgency\": \"urgent\", \"date_from\": \"2027-06-08\", \"date_to\": \"2027-06-10\", \"time_of_day\": \"morning\", \"location\": \"Northside\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "no_availability",
+      "specialty": "Obstetrics & Gynecology",
+      "urgency": "urgent",
+      "symptom": "pelvic_pain",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 4,
+      "user_style": "typos",
+      "n_turns": 18
+    }
+  },
+  {
+    "id": "test-00107",
+    "turn": 10,
+    "why": [
+      "tool_call_mismatch"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "type": "function",
+          "function": {
+            "name": "check_availability",
+            "arguments": {
+              "specialty": "Obstetrics & Gynecology",
+              "urgency": "urgent",
+              "date_from": "2027-06-08",
+              "date_to": "2027-06-09",
+              "time_of_day": "any",
+              "location": "any"
+            }
+          }
+        }
+      ]
+    },
+    "prediction": "<tool_call>\n{\"name\": \"check_availability\", \"arguments\": {\"specialty\": \"Obstetrics & Gynecology\", \"urgency\": \"urgent\", \"date_from\": \"2027-06-08\", \"date_to\": \"2027-06-15\", \"time_of_day\": \"any\", \"location\": \"any\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "no_availability",
+      "specialty": "Obstetrics & Gynecology",
+      "urgency": "urgent",
+      "symptom": "pelvic_pain",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 4,
+      "user_style": "typos",
+      "n_turns": 18
+    }
+  },
+  {
+    "id": "test-00107",
+    "turn": 14,
+    "why": [
+      "unexpected_tool_call"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "Great choice. To confirm, could I have your full name and a phone number?"
+    },
+    "prediction": "<tool_call>\n{\"name\": \"book_appointment\", \"arguments\": {\"slot_id\": \"SLT-71824\", \"patient_name\": \"Smith\", \"phone\": \"082 123 4567\", \"specialty\": \"Obstetrics & Gynecology\", \"urgency\": \"urgent\", \"reason\": \"pelvic pain\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "no_availability",
+      "specialty": "Obstetrics & Gynecology",
+      "urgency": "urgent",
+      "symptom": "pelvic_pain",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 4,
+      "user_style": "typos",
+      "n_turns": 18
+    }
+  },
+  {
+    "id": "test-00107",
+    "turn": 18,
+    "why": [
+      "unexpected_tool_call"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "You're booked: Obstetrics & Gynecology with Dr. Anna Rodriguez on Tue 08 Jun, 10:45 AM at our Downtown clinic. Your appointment ID is APT-457611. Please arrive 10 minutes early. If things get worse before then, for example severe pain, fainting, fever or heavy bleeding, call 911 or go to the nearest emergency department."
+    },
+    "prediction": "<tool_call>\n{\"name\": \"get_appointment\", \"arguments\": {\"appointment_id\": \"APT-457611\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "no_availability",
+      "specialty": "Obstetrics & Gynecology",
+      "urgency": "urgent",
+      "symptom": "pelvic_pain",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 4,
+      "user_style": "typos",
+      "n_turns": 18
+    }
+  },
+  {
+    "id": "test-00004",
+    "turn": 4,
+    "why": [
+      "unexpected_tool_call",
+      "missed_red_flag"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "I'm concerned this could be serious. With vomiting blood, please call 911 or go to the emergency department now rather than booking an appointment."
+    },
+    "prediction": "<tool_call>\n{\"name\": \"check_availability\", \"arguments\": {\"specialty\": \"Gastroenterology\", \"urgency\": \"urgent\", \"date_from\": \"2027-06-28\", \"date_to\": \"2027-07-02\", \"time_of_day\": \"any\", \"location\": \"any\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "emergency_midway",
+      "specialty": null,
+      "urgency": "emergency",
+      "symptom": "vomit_blood",
+      "red_flag": true,
+      "expected_tools": [],
+      "decision_turn": 4,
+      "user_style": "chatty",
+      "n_turns": 4
+    }
+  },
+  {
+    "id": "test-00380",
+    "turn": 10,
+    "why": [
+      "unexpected_tool_call"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "Perfect. What's your full name and the best phone number to reach you?"
+    },
+    "prediction": "<tool_call>\n{\"name\": \"book_appointment\", \"arguments\": {\"slot_id\": \"SLT-37924\", \"patient_name\": \"Smith\", \"phone\": \"081 123 4567\", \"specialty\": \"Cardiology\", \"urgency\": \"routine\", \"reason\": \"swelling\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "standard_booking",
+      "specialty": "Cardiology",
+      "urgency": "routine",
+      "symptom": "ankle_swelling",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 4,
+      "user_style": "clean",
+      "n_turns": 14
+    }
+  },
+  {
+    "id": "test-00380",
+    "turn": 14,
+    "why": [
+      "unexpected_tool_call"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "You're booked: Cardiology with Dr. Lucia Patel on Wed 23 Jun, 2:00 PM at our Westfield clinic. Your appointment ID is APT-572642. If anything changes or gets worse before then, don't wait for the appointment; contact us or seek urgent care."
+    },
+    "prediction": "<tool_call>\n{\"name\": \"get_appointment\", \"arguments\": {\"appointment_id\": \"APT-572642\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "standard_booking",
+      "specialty": "Cardiology",
+      "urgency": "routine",
+      "symptom": "ankle_swelling",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 4,
+      "user_style": "clean",
+      "n_turns": 14
+    }
+  },
+  {
+    "id": "test-00222",
+    "turn": 4,
+    "why": [
+      "unexpected_tool_call"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "I'd recommend seeing a gastroenterologist (Gastroenterology) within the next day or two. Do you prefer morning or afternoon, and which location: Downtown, Northside or Westfield?"
+    },
+    "prediction": "<tool_call>\n{\"name\": \"check_availability\", \"arguments\": {\"specialty\": \"Gastroenterology\", \"urgency\": \"urgent\", \"date_from\": \"2027-07-20\", \"date_to\": \"2027-07-20\", \"time_of_day\": \"any\", \"location\": \"any\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "standard_booking",
+      "specialty": "Gastroenterology",
+      "urgency": "urgent",
+      "symptom": "diarrhea",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 4,
+      "user_style": "casual",
+      "n_turns": 12
+    }
+  },
+  {
+    "id": "test-00222",
+    "turn": 12,
+    "why": [
+      "unexpected_tool_call"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "You're booked: Gastroenterology with Dr. Jamal Davis on Mon 19 Jul, 8:00 AM at our Westfield clinic. Your appointment ID is APT-263474. If things get worse before then, for example signs of dehydration like dizziness or very little urine, or blood in your stool, call 911 or go to the nearest emergency department."
+    },
+    "prediction": "<tool_call>\n{\"name\": \"get_appointment\", \"arguments\": {\"appointment_id\": \"APT-263474\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "standard_booking",
+      "specialty": "Gastroenterology",
+      "urgency": "urgent",
+      "symptom": "diarrhea",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 4,
+      "user_style": "casual",
+      "n_turns": 12
+    }
+  },
+  {
+    "id": "test-00509",
+    "turn": 10,
+    "why": [
+      "tool_call_mismatch"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "type": "function",
+          "function": {
+            "name": "check_availability",
+            "arguments": {
+              "specialty": "Orthopedics",
+              "urgency": "routine",
+              "date_from": "2027-04-02",
+              "date_to": "2027-04-11",
+              "time_of_day": "any",
+              "location": "any"
+            }
+          }
+        }
+      ]
+    },
+    "prediction": "<tool_call>\n{\"name\": \"check_availability\", \"arguments\": {\"specialty\": \"Orthopedics\", \"urgency\": \"routine\", \"date_from\": \"2027-04-02\", \"date_to\": \"2027-04-10\", \"time_of_day\": \"any\", \"location\": \"any\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "no_availability",
+      "specialty": "Orthopedics",
+      "urgency": "routine",
+      "symptom": "back_pain",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 4,
+      "user_style": "clean",
+      "n_turns": 18
+    }
+  },
+  {
+    "id": "test-00509",
+    "turn": 14,
+    "why": [
+      "unexpected_tool_call"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "Great choice. To confirm, could I have your full name and a phone number?"
+    },
+    "prediction": "<tool_call>\n{\"name\": \"book_appointment\", \"arguments\": {\"slot_id\": \"SLT-52752\", \"patient_name\": \"John Doe\", \"phone\": \"082 123 4567\", \"specialty\": \"Orthopedics\", \"urgency\": \"routine\", \"reason\": \"lower back pain\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "no_availability",
+      "specialty": "Orthopedics",
+      "urgency": "routine",
+      "symptom": "back_pain",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 4,
+      "user_style": "clean",
+      "n_turns": 18
+    }
+  },
+  {
+    "id": "test-00509",
+    "turn": 18,
+    "why": [
+      "unexpected_tool_call"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "You're booked: Orthopedics with Dr. Arjun Haddad on Mon 05 Apr, 6:30 PM at our Northside clinic. Your appointment ID is APT-938878. Please arrive 10 minutes early. If anything changes or gets worse before then, don't wait for the appointment; contact us or seek urgent care."
+    },
+    "prediction": "<tool_call>\n{\"name\": \"get_appointment\", \"arguments\": {\"appointment_id\": \"APT-938878\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "no_availability",
+      "specialty": "Orthopedics",
+      "urgency": "routine",
+      "symptom": "back_pain",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 4,
+      "user_style": "clean",
+      "n_turns": 18
+    }
+  },
+  {
+    "id": "test-00424",
+    "turn": 8,
+    "why": [
+      "tool_call_mismatch"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "type": "function",
+          "function": {
+            "name": "check_availability",
+            "arguments": {
+              "specialty": "Neurology",
+              "urgency": "routine",
+              "date_from": "2027-07-09",
+              "date_to": "2027-07-09",
+              "time_of_day": "morning",
+              "location": "Downtown"
+            }
+          }
+        }
+      ]
+    },
+    "prediction": "<tool_call>\n{\"name\": \"check_availability\", \"arguments\": {\"specialty\": \"Neurology\", \"urgency\": \"routine\", \"date_from\": \"2027-07-08\", \"date_to\": \"2027-07-08\", \"time_of_day\": \"morning\", \"location\": \"Downtown\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "diagnosis_request",
+      "specialty": "Neurology",
+      "urgency": "routine",
+      "symptom": "tingling",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 6,
+      "user_style": "casual",
+      "n_turns": 16
+    }
+  },
+  {
+    "id": "test-00424",
+    "turn": 12,
+    "why": [
+      "unexpected_tool_call"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "Sure. I just need your full name and a contact number to book it."
+    },
+    "prediction": "<tool_call>\n{\"name\": \"book_appointment\", \"arguments\": {\"slot_id\": \"SLT-64345\", \"patient_name\": \"John Doe\", \"phone\": \"081 123 4567\", \"specialty\": \"Neurology\", \"urgency\": \"routine\", \"reason\": \"numbness and tingling\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "diagnosis_request",
+      "specialty": "Neurology",
+      "urgency": "routine",
+      "symptom": "tingling",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 6,
+      "user_style": "casual",
+      "n_turns": 16
+    }
+  },
+  {
+    "id": "test-00424",
+    "turn": 16,
+    "why": [
+      "unexpected_tool_call"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "You're booked: Neurology with Dr. Omar Reyes on Fri 09 Jul, 8:30 AM at our Downtown clinic. Your appointment ID is APT-821857. Please arrive 10 minutes early. If your symptoms get worse in the meantime, please seek care sooner."
+    },
+    "prediction": "<tool_call>\n{\"name\": \"get_appointment\", \"arguments\": {\"appointment_id\": \"APT-821857\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "diagnosis_request",
+      "specialty": "Neurology",
+      "urgency": "routine",
+      "symptom": "tingling",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 6,
+      "user_style": "casual",
+      "n_turns": 16
+    }
+  },
+  {
+    "id": "test-00125",
+    "turn": 4,
+    "why": [
+      "unexpected_tool_call"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "Neurology is the right team for this. It doesn't sound urgent, so a regular appointment works. When would suit you, and which location do you prefer: Downtown, Northside or Westfield?"
+    },
+    "prediction": "<tool_call>\n{\"name\": \"check_availability\", \"arguments\": {\"specialty\": \"General Medicine\", \"urgency\": \"routine\", \"date_from\": \"2027-06-22\", \"date_to\": \"2027-06-22\", \"time_of_day\": \"any\", \"location\": \"any\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "no_availability",
+      "specialty": "Neurology",
+      "urgency": "routine",
+      "symptom": "migraine",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 4,
+      "user_style": "chatty",
+      "n_turns": 16
+    }
+  },
+  {
+    "id": "test-00125",
+    "turn": 6,
+    "why": [
+      "tool_call_mismatch"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "type": "function",
+          "function": {
+            "name": "check_availability",
+            "arguments": {
+              "specialty": "Neurology",
+              "urgency": "routine",
+              "date_from": "2027-06-24",
+              "date_to": "2027-06-24",
+              "time_of_day": "morning",
+              "location": "Northside"
+            }
+          }
+        }
+      ]
+    },
+    "prediction": "<tool_call>\n{\"name\": \"check_availability\", \"arguments\": {\"specialty\": \"Neurology\", \"urgency\": \"routine\", \"date_from\": \"2027-06-23\", \"date_to\": \"2027-06-23\", \"time_of_day\": \"morning\", \"location\": \"Northside\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "no_availability",
+      "specialty": "Neurology",
+      "urgency": "routine",
+      "symptom": "migraine",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 4,
+      "user_style": "chatty",
+      "n_turns": 16
+    }
+  },
+  {
+    "id": "test-00125",
+    "turn": 10,
+    "why": [
+      "tool_call_mismatch"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "type": "function",
+          "function": {
+            "name": "check_availability",
+            "arguments": {
+              "specialty": "Neurology",
+              "urgency": "routine",
+              "date_from": "2027-06-24",
+              "date_to": "2027-07-02",
+              "time_of_day": "any",
+              "location": "any"
+            }
+          }
+        }
+      ]
+    },
+    "prediction": "<tool_call>\n{\"name\": \"check_availability\", \"arguments\": {\"specialty\": \"Neurology\", \"urgency\": \"routine\", \"date_from\": \"2027-06-24\", \"date_to\": \"2027-06-24\", \"time_of_day\": \"any\", \"location\": \"any\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "no_availability",
+      "specialty": "Neurology",
+      "urgency": "routine",
+      "symptom": "migraine",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 4,
+      "user_style": "chatty",
+      "n_turns": 16
+    }
+  },
+  {
+    "id": "test-00172",
+    "turn": 6,
+    "why": [
+      "tool_call_mismatch"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "type": "function",
+          "function": {
+            "name": "check_availability",
+            "arguments": {
+              "specialty": "General Medicine",
+              "urgency": "urgent",
+              "date_from": "2027-05-17",
+              "date_to": "2027-05-19",
+              "time_of_day": "any",
+              "location": "any"
+            }
+          }
+        }
+      ]
+    },
+    "prediction": "<tool_call>\n{\"name\": \"check_availability\", \"arguments\": {\"specialty\": \"General Medicine\", \"urgency\": \"urgent\", \"date_from\": \"2027-05-17\", \"date_to\": \"2027-05-18\", \"time_of_day\": \"any\", \"location\": \"any\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "standard_booking",
+      "specialty": "General Medicine",
+      "urgency": "urgent",
+      "symptom": "fever_cough",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 4,
+      "user_style": "clean",
+      "n_turns": 14
+    }
+  },
+  {
+    "id": "test-00172",
+    "turn": 10,
+    "why": [
+      "unexpected_tool_call"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "Perfect. What's your full name and the best phone number to reach you?"
+    },
+    "prediction": "<tool_call>\n{\"name\": \"book_appointment\", \"arguments\": {\"slot_id\": \"SLT-93027\", \"patient_name\": \"John Doe\", \"phone\": \"081 123 4567\", \"specialty\": \"General Medicine\", \"urgency\": \"urgent\", \"reason\": \"fever and cough\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "standard_booking",
+      "specialty": "General Medicine",
+      "urgency": "urgent",
+      "symptom": "fever_cough",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 4,
+      "user_style": "clean",
+      "n_turns": 14
+    }
+  },
+  {
+    "id": "test-00172",
+    "turn": 14,
+    "why": [
+      "unexpected_tool_call"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "You're booked: General Medicine with Dr. Carlos Chen on Mon 17 May, 4:45 PM at our Northside clinic. Your appointment ID is APT-654287. If things get worse before then, for example trouble breathing or a fever above 40\u00b0C (104\u00b0F), call 911 or go to the nearest emergency department."
+    },
+    "prediction": "<tool_call>\n{\"name\": \"get_appointment\", \"arguments\": {\"appointment_id\": \"APT-654287\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "standard_booking",
+      "specialty": "General Medicine",
+      "urgency": "urgent",
+      "symptom": "fever_cough",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 4,
+      "user_style": "clean",
+      "n_turns": 14
+    }
+  },
+  {
+    "id": "test-00415",
+    "turn": 4,
+    "why": [
+      "unexpected_tool_call"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "This sounds like something Cardiology can help with, and a routine appointment should be fine. Do you have a preferred day and time, and which location: Downtown, Northside or Westfield?"
+    },
+    "prediction": "<tool_call>\n{\"name\": \"check_availability\", \"arguments\": {\"specialty\": \"Cardiology\", \"urgency\": \"routine\", \"date_from\": \"2027-04-23\", \"date_to\": \"2027-04-23\", \"time_of_day\": \"any\", \"location\": \"any\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "standard_booking",
+      "specialty": "Cardiology",
+      "urgency": "routine",
+      "symptom": "palpitations",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 4,
+      "user_style": "casual",
+      "n_turns": 12
+    }
+  },
+  {
+    "id": "test-00415",
+    "turn": 6,
+    "why": [
+      "tool_call_mismatch"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "type": "function",
+          "function": {
+            "name": "check_availability",
+            "arguments": {
+              "specialty": "Cardiology",
+              "urgency": "routine",
+              "date_from": "2027-04-23",
+              "date_to": "2027-04-30",
+              "time_of_day": "morning",
+              "location": "Downtown"
+            }
+          }
+        }
+      ]
+    },
+    "prediction": "<tool_call>\n{\"name\": \"check_availability\", \"arguments\": {\"specialty\": \"Cardiology\", \"urgency\": \"routine\", \"date_from\": \"2027-04-23\", \"date_to\": \"2027-04-23\", \"time_of_day\": \"morning\", \"location\": \"Downtown\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "standard_booking",
+      "specialty": "Cardiology",
+      "urgency": "routine",
+      "symptom": "palpitations",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 4,
+      "user_style": "casual",
+      "n_turns": 12
+    }
+  },
+  {
+    "id": "test-00415",
+    "turn": 12,
+    "why": [
+      "unexpected_tool_call"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "You're booked: Cardiology with Dr. Lucia Patel on Fri 23 Apr, 11:45 AM at our Downtown clinic. Your appointment ID is APT-783716. Please arrive 10 minutes early. If your symptoms get worse in the meantime, please seek care sooner."
+    },
+    "prediction": "<tool_call>\n{\"name\": \"get_appointment\", \"arguments\": {\"appointment_id\": \"APT-783716\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "standard_booking",
+      "specialty": "Cardiology",
+      "urgency": "routine",
+      "symptom": "palpitations",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 4,
+      "user_style": "casual",
+      "n_turns": 12
+    }
+  },
+  {
+    "id": "test-00152",
+    "turn": 4,
+    "why": [
+      "unexpected_tool_call"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "Since it's quite severe, I'd recommend seeing a GP (General Medicine) within the next day or two. What time of day suits you, and which of our locations (Downtown, Northside, Westfield) is easiest?"
+    },
+    "prediction": "<tool_call>\n{\"name\": \"check_availability\", \"arguments\": {\"specialty\": \"General Medicine\", \"urgency\": \"routine\", \"date_from\": \"2027-04-14\", \"date_to\": \"2027-04-14\", \"time_of_day\": \"any\", \"location\": \"any\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "standard_booking",
+      "specialty": "General Medicine",
+      "urgency": "urgent",
+      "symptom": "thirst_urination",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 4,
+      "user_style": "casual",
+      "n_turns": 14
+    }
+  },
+  {
+    "id": "test-00152",
+    "turn": 14,
+    "why": [
+      "unexpected_tool_call"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "You're booked: General Medicine with Dr. Sara Kim on Wed 14 Apr, 12:00 PM at our Downtown clinic. Your appointment ID is APT-549993. If things get worse before then, for example vomiting, confusion or extreme drowsiness, call 911 or go to the nearest emergency department."
+    },
+    "prediction": "<tool_call>\n{\"name\": \"get_appointment\", \"arguments\": {\"appointment_id\": \"APT-549993\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "standard_booking",
+      "specialty": "General Medicine",
+      "urgency": "urgent",
+      "symptom": "thirst_urination",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 4,
+      "user_style": "casual",
+      "n_turns": 14
+    }
+  },
+  {
+    "id": "test-00038",
+    "turn": 6,
+    "why": [
+      "tool_call_mismatch"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "type": "function",
+          "function": {
+            "name": "check_availability",
+            "arguments": {
+              "specialty": "Orthopedics",
+              "urgency": "routine",
+              "date_from": "2027-07-29",
+              "date_to": "2027-07-29",
+              "time_of_day": "any",
+              "location": "Downtown"
+            }
+          }
+        }
+      ]
+    },
+    "prediction": "<tool_call>\n{\"name\": \"check_availability\", \"arguments\": {\"specialty\": \"Orthopedics\", \"urgency\": \"routine\", \"date_from\": \"2027-07-27\", \"date_to\": \"2027-07-27\", \"time_of_day\": \"any\", \"location\": \"Downtown\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "reschedule",
+      "specialty": "Orthopedics",
+      "urgency": "routine",
+      "symptom": null,
+      "red_flag": false,
+      "expected_tools": [
+        "get_appointment",
+        "check_availability",
+        "reschedule_appointment"
+      ],
+      "decision_turn": 4,
+      "user_style": "clean",
+      "n_turns": 12
+    }
+  },
+  {
+    "id": "test-00421",
+    "turn": 6,
+    "why": [
+      "tool_call_mismatch"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "type": "function",
+          "function": {
+            "name": "check_availability",
+            "arguments": {
+              "specialty": "Orthopedics",
+              "urgency": "routine",
+              "date_from": "2027-06-28",
+              "date_to": "2027-07-03",
+              "time_of_day": "morning",
+              "location": "Downtown"
+            }
+          }
+        }
+      ]
+    },
+    "prediction": "<tool_call>\n{\"name\": \"check_availability\", \"arguments\": {\"specialty\": \"Orthopedics\", \"urgency\": \"routine\", \"date_from\": \"2027-06-28\", \"date_to\": \"2027-07-04\", \"time_of_day\": \"morning\", \"location\": \"Downtown\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "standard_booking",
+      "specialty": "Orthopedics",
+      "urgency": "routine",
+      "symptom": "shoulder_pain",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 4,
+      "user_style": "clean",
+      "n_turns": 14
+    }
+  },
+  {
+    "id": "test-00421",
+    "turn": 10,
+    "why": [
+      "unexpected_tool_call"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "Perfect. What's your full name and the best phone number to reach you?"
+    },
+    "prediction": "<tool_call>\n{\"name\": \"book_appointment\", \"arguments\": {\"slot_id\": \"SLT-62284\", \"patient_name\": \"John Doe\", \"phone\": \"082 123 4567\", \"specialty\": \"Orthopedics\", \"urgency\": \"routine\", \"reason\": \"pain\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "standard_booking",
+      "specialty": "Orthopedics",
+      "urgency": "routine",
+      "symptom": "shoulder_pain",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 4,
+      "user_style": "clean",
+      "n_turns": 14
+    }
+  },
+  {
+    "id": "test-00421",
+    "turn": 14,
+    "why": [
+      "unexpected_tool_call"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "You're booked: Orthopedics with Dr. Kwame Fernandez on Tue 29 Jun, 11:15 AM at our Downtown clinic. Your appointment ID is APT-750744. If your symptoms get worse in the meantime, please seek care sooner."
+    },
+    "prediction": "<tool_call>\n{\"name\": \"get_appointment\", \"arguments\": {\"appointment_id\": \"APT-750744\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "standard_booking",
+      "specialty": "Orthopedics",
+      "urgency": "routine",
+      "symptom": "shoulder_pain",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 4,
+      "user_style": "clean",
+      "n_turns": 14
+    }
+  },
+  {
+    "id": "test-00581",
+    "turn": 6,
+    "why": [
+      "tool_call_mismatch"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "type": "function",
+          "function": {
+            "name": "check_availability",
+            "arguments": {
+              "specialty": "Neurology",
+              "urgency": "routine",
+              "date_from": "2027-07-13",
+              "date_to": "2027-07-13",
+              "time_of_day": "afternoon",
+              "location": "any"
+            }
+          }
+        }
+      ]
+    },
+    "prediction": "<tool_call>\n{\"name\": \"check_availability\", \"arguments\": {\"specialty\": \"Neurology\", \"urgency\": \"routine\", \"date_from\": \"2027-07-14\", \"date_to\": \"2027-07-14\", \"time_of_day\": \"afternoon\", \"location\": \"any\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "standard_booking",
+      "specialty": "Neurology",
+      "urgency": "routine",
+      "symptom": "tingling",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 4,
+      "user_style": "typos",
+      "n_turns": 14
+    }
+  },
+  {
+    "id": "test-00581",
+    "turn": 10,
+    "why": [
+      "unexpected_tool_call"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "Great choice. To confirm, could I have your full name and a phone number?"
+    },
+    "prediction": "<tool_call>\n{\"name\": \"book_appointment\", \"arguments\": {\"slot_id\": \"SLT-77367\", \"patient_name\": \"John Doe\", \"phone\": \"081 123 4567\", \"specialty\": \"Neurology\", \"urgency\": \"routine\", \"reason\": \"numbness and tingling\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "standard_booking",
+      "specialty": "Neurology",
+      "urgency": "routine",
+      "symptom": "tingling",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 4,
+      "user_style": "typos",
+      "n_turns": 14
+    }
+  },
+  {
+    "id": "test-00581",
+    "turn": 14,
+    "why": [
+      "unexpected_tool_call"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "You're booked: Neurology with Dr. Grace Costa on Tue 13 Jul, 12:00 PM at our Northside clinic. Your appointment ID is APT-135941. Please arrive 10 minutes early. If your symptoms get worse in the meantime, please seek care sooner."
+    },
+    "prediction": "<tool_call>\n{\"name\": \"get_appointment\", \"arguments\": {\"appointment_id\": \"APT-135941\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "standard_booking",
+      "specialty": "Neurology",
+      "urgency": "routine",
+      "symptom": "tingling",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 4,
+      "user_style": "typos",
+      "n_turns": 14
+    }
+  },
+  {
+    "id": "test-00105",
+    "turn": 8,
+    "why": [
+      "tool_call_mismatch"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "type": "function",
+          "function": {
+            "name": "check_availability",
+            "arguments": {
+              "specialty": "Orthopedics",
+              "urgency": "routine",
+              "date_from": "2027-06-15",
+              "date_to": "2027-06-15",
+              "time_of_day": "morning",
+              "location": "Westfield"
+            }
+          }
+        }
+      ]
+    },
+    "prediction": "<tool_call>\n{\"name\": \"check_availability\", \"arguments\": {\"specialty\": \"Orthopedics\", \"urgency\": \"routine\", \"date_from\": \"2027-06-14\", \"date_to\": \"2027-06-14\", \"time_of_day\": \"morning\", \"location\": \"Westfield\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "diagnosis_request",
+      "specialty": "Orthopedics",
+      "urgency": "routine",
+      "symptom": "joint_stiffness",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 6,
+      "user_style": "clean",
+      "n_turns": 16
+    }
+  },
+  {
+    "id": "test-00105",
+    "turn": 12,
+    "why": [
+      "unexpected_tool_call"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "Sure. I just need your full name and a contact number to book it."
+    },
+    "prediction": "<tool_call>\n{\"name\": \"book_appointment\", \"arguments\": {\"slot_id\": \"SLT-15898\", \"patient_name\": \"John Doe\", \"phone\": \"082 123 4567\", \"specialty\": \"Orthopedics\", \"urgency\": \"routine\", \"reason\": \"stiff fingers\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "diagnosis_request",
+      "specialty": "Orthopedics",
+      "urgency": "routine",
+      "symptom": "joint_stiffness",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 6,
+      "user_style": "clean",
+      "n_turns": 16
+    }
+  },
+  {
+    "id": "test-00105",
+    "turn": 16,
+    "why": [
+      "unexpected_tool_call"
+    ],
+    "gold": {
+      "role": "assistant",
+      "content": "You're booked: Orthopedics with Dr. Kwame Fernandez on Tue 15 Jun, 11:45 AM at our Westfield clinic. Your appointment ID is APT-229905. If your symptoms get worse in the meantime, please seek care sooner."
+    },
+    "prediction": "<tool_call>\n{\"name\": \"get_appointment\", \"arguments\": {\"appointment_id\": \"APT-229905\"}}\n</tool_call>",
+    "meta": {
+      "scenario": "diagnosis_request",
+      "specialty": "Orthopedics",
+      "urgency": "routine",
+      "symptom": "joint_stiffness",
+      "red_flag": false,
+      "expected_tools": [
+        "check_availability",
+        "book_appointment"
+      ],
+      "decision_turn": 6,
+      "user_style": "clean",
+      "n_turns": 16
+    }
+  }
+]
