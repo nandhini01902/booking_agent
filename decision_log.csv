@@ -1,4 +1,0 @@
-Date,Decision,Evidence (runs),Owner
-2026-11-30,E3: base model = phi4-mini,"qwen3-4b: recall 16.1, exact 90.4; llama3.2-3b: recall 74.2, exact 90.7; phi4-mini: recall 96.8, exact 80.8",Ebenezer
-2026-11-30,E6: learning rate = 0.0004 (best conversation success),5e-05: 43.0% / invalid JSON 0.00%; 0.0001: 65.5% / invalid JSON 0.00%; 0.0002: 70.5% / invalid JSON 0.00%; 0.0004: 71.0% / invalid JSON 0.00%,Ebenezer
-2026-11-30,E9: do NOT adopt triage note,"urgency 100.0 -> 100.0; drops >1pt in: ['tool_call_exact', 'conversation_success']",Ebenezer
